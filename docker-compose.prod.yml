@@ -1,0 +1,9 @@
+services:
+  app:
+    image: ${CI_REGISTRY_IMAGE:-registry.gitlab.com/your-namespace/your-project}:latest
+    container_name: yourapp
+    restart: unless-stopped
+    ports:
+      - "3000:3000" 
+    env_file:
+      - .env        
